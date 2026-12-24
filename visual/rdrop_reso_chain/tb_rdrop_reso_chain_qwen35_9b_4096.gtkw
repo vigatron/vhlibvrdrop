@@ -1,0 +1,46 @@
+[*]
+[*] GTKWave Analyzer v3.3.116 (w)1999-2023 BSI
+[*]
+[dumpfile] "../../build/tb_rdrop_reso_chain_qwen35_9b_4096.vcd"
+[timestart] 0
+[size] 1200 800
+[pos] 100 100
+[sst_width] 250
+[signals_width] 150
+[sst_expanded] 1
+[sst_vpaned_height] 160
+@28
+tb_rdrop_reso_chain_qwen35_9b_4096.u_base.clk
+tb_rdrop_reso_chain_qwen35_9b_4096.u_base.rst
+[color] 3
+tb_rdrop_reso_chain_qwen35_9b_4096.u_base.reso_en
+@22
+[color] 3
+tb_rdrop_reso_chain_qwen35_9b_4096.u_base.reso_byte[7:0]
+[color] 3
+tb_rdrop_reso_chain_qwen35_9b_4096.u_base.reso_vadd0[7:0]
+[color] 3
+tb_rdrop_reso_chain_qwen35_9b_4096.u_base.reso_vadd1[7:0]
+[color] 3
+tb_rdrop_reso_chain_qwen35_9b_4096.u_base.reso_vadd2[7:0]
+[color] 3
+tb_rdrop_reso_chain_qwen35_9b_4096.u_base.reso_vadd3[7:0]
+[color] 3
+tb_rdrop_reso_chain_qwen35_9b_4096.u_base.reso_vadd4[7:0]
+[color] 3
+tb_rdrop_reso_chain_qwen35_9b_4096.u_base.reso_vadd5[7:0]
+[color] 3
+tb_rdrop_reso_chain_qwen35_9b_4096.u_base.reso_vadd6[7:0]
+[color] 3
+tb_rdrop_reso_chain_qwen35_9b_4096.u_base.reso_vadd7[7:0]
+[color] 7
+tb_rdrop_reso_chain_qwen35_9b_4096.u_base.reso_out[7:0]
+tb_rdrop_reso_chain_qwen35_9b_4096.u_base.uut.out_lay7[7:0]
+tb_rdrop_reso_chain_qwen35_9b_4096.u_base.uut.out_lay6[7:0]
+tb_rdrop_reso_chain_qwen35_9b_4096.u_base.uut.out_lay5[7:0]
+tb_rdrop_reso_chain_qwen35_9b_4096.u_base.uut.out_lay4[7:0]
+tb_rdrop_reso_chain_qwen35_9b_4096.u_base.uut.out_lay3[7:0]
+tb_rdrop_reso_chain_qwen35_9b_4096.u_base.uut.out_lay2[7:0]
+tb_rdrop_reso_chain_qwen35_9b_4096.u_base.uut.out_lay1[7:0]
+[pattern_trace] 1
+[pattern_trace] 0

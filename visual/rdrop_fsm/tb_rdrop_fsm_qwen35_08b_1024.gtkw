@@ -1,0 +1,34 @@
+[*]
+[*] GTKWave Analyzer v3.3.116 (w)1999-2023 BSI
+[*]
+[dumpfile] "../../build/tb_rdrop_fsm_qwen35_08b_1024.vcd"
+[timestart] 0
+[size] 1200 800
+[pos] 100 100
+[sst_width] 250
+[signals_width] 150
+[sst_expanded] 1
+[sst_vpaned_height] 160
+@28
+tb_rdrop_fsm_qwen35_08b_1024.u_base.clk
+tb_rdrop_fsm_qwen35_08b_1024.u_base.rst
+tb_rdrop_fsm_qwen35_08b_1024.u_base.start
+tb_rdrop_fsm_qwen35_08b_1024.u_base.busy
+tb_rdrop_fsm_qwen35_08b_1024.u_base.done
+@22
+tb_rdrop_fsm_qwen35_08b_1024.u_base.err_code[7:0]
+@28
+tb_rdrop_fsm_qwen35_08b_1024.u_base.bramL_re_b
+@24
+tb_rdrop_fsm_qwen35_08b_1024.u_base.bramL_addr_b[9:0]
+@22
+tb_rdrop_fsm_qwen35_08b_1024.u_base.bramL_rdata_b[7:0]
+@24
+tb_rdrop_fsm_qwen35_08b_1024.u_base.uut.state[2:0]
+tb_rdrop_fsm_qwen35_08b_1024.u_base.uut.bcnt[7:0]
+tb_rdrop_fsm_qwen35_08b_1024.u_base.uut.rd_addr[9:0]
+tb_rdrop_fsm_qwen35_08b_1024.u_base.uut.layers[7:0]
+tb_rdrop_fsm_qwen35_08b_1024.u_base.uut.meta_len[7:0]
+tb_rdrop_fsm_qwen35_08b_1024.u_base.uut.vals_len[7:0]
+[pattern_trace] 1
+[pattern_trace] 0

@@ -1,0 +1,14 @@
+build/
+logs/
+*.vvp
+*.vcd
+*.fst
+*.vcd.*
+
+__pycache__/
+*.pyc
+
+tmp/
+
+ai/
+AGENTS.md
