@@ -1,10 +1,10 @@
 # vhlibvrdrop `RDROP` DUT components
 
-Description: Blockwise Histogram Packing via Layered Gap-Drop: reversible compression prefilter.
-Author: Viktor Glebov / V01G04A81
-Language: Verilog / SystemVerilog
-Revision: 0.0.1 (test version, in development)
-License: MIT
+Description: Blockwise Histogram Packing via Layered Gap-Drop: reversible compression prefilter.  
+Author: Viktor Glebov / V01G04A81  
+Language: Verilog / SystemVerilog  
+Revision: 0.0.1 (test version, in development)  
+License: MIT  
 
 
 ## Description
