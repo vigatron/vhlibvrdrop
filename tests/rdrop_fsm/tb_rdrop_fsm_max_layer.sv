@@ -1,7 +1,7 @@
 `timescale 1ns/1ps
 
 // ===========================================================================
-// tb_rdrop_fsm_max_layer — проверка максимального слоя формата rdrp_tbl.bin.
+// tb_rdrop_fsm_max_layer — проверка максимального слоя формата rdrp_tbl.bin (multi-block).
 //
 // Данные:
 //   байт 0      : layers = 1
@@ -13,27 +13,30 @@
 // Проверяет:
 //   * meta_len == 32;
 //   * vals_len == 256 и bcnt доходит до 256;
-//   * rd_addr в DONE == 293;
+//   * rd_addr в BLOCK_DONE == 293;
 //   * err_code == 0, done выставлен.
 //
 // Стандарт: SystemVerilog-2012, компиляция через iverilog -g2012.
 // ===========================================================================
 module tb_rdrop_fsm_max_layer;
 
-    localparam [2:0] ST_META = 3'd3;
-    localparam [2:0] ST_VALS = 3'd4;
-    localparam [2:0] ST_DONE = 3'd5;
-    localparam [2:0] ST_ERROR= 3'd6;
+    localparam [3:0] ST_IDLE           = 4'd0;
+    localparam [3:0] ST_LOAD_BLOCK_PTRS = 4'd1;
+    localparam [3:0] ST_PROCESS_LAYERS  = 4'd2;
+    localparam [3:0] ST_BLOCK_DONE      = 4'd3;
+    localparam [3:0] ST_ERROR           = 4'd4;
 
     localparam integer EXPECTED_TOTAL_BYTES = 293;
 
     reg         clk   = 1'b0;
     reg         rst   = 1'b1;
     reg         start = 1'b0;
+    reg         nxt   = 1'b0;
 
     wire        busy;
     wire        done;
     wire [7:0]  err_code;
+    wire [7:0]  blocknr;
 
     wire        bramL_we_a;
     wire [9:0]  bramL_addr_a;
@@ -42,12 +45,9 @@ module tb_rdrop_fsm_max_layer;
     wire [9:0]  bramL_addr_b;
     wire [7:0]  bramL_rdata_b;
 
-    wire        bramR_we_a;
-    wire [9:0]  bramR_addr_a;
-    wire [7:0]  bramR_wdata_a;
-    wire        bramR_re_b;
-    wire [9:0]  bramR_addr_b;
-    wire [7:0]  bramR_rdata_b = 8'h00;
+    wire        valwr;
+    wire [2:0]  layn;
+    wire [7:0]  val;
 
     DPORT_RAM_1024x8 bramL (
         .clk       (clk),
@@ -63,21 +63,20 @@ module tb_rdrop_fsm_max_layer;
         .clk          (clk),
         .rst          (rst),
         .start        (start),
+        .nxt          (nxt),
         .busy         (busy),
         .done         (done),
         .err_code     (err_code),
+        .blocknr      (blocknr),
         .bramL_we_a   (bramL_we_a),
         .bramL_addr_a (bramL_addr_a),
         .bramL_wdata_a(bramL_wdata_a),
         .bramL_re_b   (bramL_re_b),
         .bramL_addr_b (bramL_addr_b),
         .bramL_rdata_b(bramL_rdata_b),
-        .bramR_we_a   (bramR_we_a),
-        .bramR_addr_a (bramR_addr_a),
-        .bramR_wdata_a(bramR_wdata_a),
-        .bramR_re_b   (bramR_re_b),
-        .bramR_addr_b (bramR_addr_b),
-        .bramR_rdata_b(bramR_rdata_b)
+        .valwr        (valwr),
+        .layn         (layn),
+        .val          (val)
     );
 
     initial begin
@@ -91,18 +90,40 @@ module tb_rdrop_fsm_max_layer;
     end
 
     // ------------------------------------------------------------------
-    // Контроль временных контрактов busy/done
+    // Контроль временных контрактов busy/done/valwr
+    // Проверка на posedge clk (после обновления регистров)
     // ------------------------------------------------------------------
-    always @(negedge clk) begin
+    always @(posedge clk) begin
         if (!rst) begin
-            if (busy !== ((uut.state == 3'd1) || (uut.state == 3'd2) ||
-                          (uut.state == 3'd3) || (uut.state == 3'd4))) begin
+            // busy соответствует state
+            if (busy !== ((uut.state == 4'd1) || (uut.state == 4'd2) || (uut.state == 4'd3))) begin
                 $display("[FAIL] busy=%b не соответствует state=%0d", busy, uut.state);
                 $fatal(1, "Нарушение контракта busy");
             end
-            if (done !== (uut.state == 3'd5)) begin
+            // done пульс 1 такт в ST_BLOCK_DONE
+            if (done !== (uut.state == 4'd3)) begin
                 $display("[FAIL] done=%b не соответствует state=%0d", done, uut.state);
                 $fatal(1, "Нарушение контракта done");
+            end
+            // valwr может быть 1 в SUB_READ_VALS (5)
+            // Запрещаем только в IDLE (0), LOAD_BLOCK_PTRS (1), ERROR (4)
+            if (valwr && ((uut.state == 4'd0) || (uut.state == 4'd1) || (uut.state == 4'd4))) begin
+                $display("[FAIL] valwr=%b в недопустимом state=%0d", valwr, uut.state);
+                $fatal(1, "Нарушение контракта valwr");
+            end
+        end
+    end
+
+    // ------------------------------------------------------------------
+    // Мониторинг VAL-стрима
+    // ------------------------------------------------------------------
+    integer val_count;
+    initial begin
+        val_count = 0;
+        forever @(posedge clk) begin
+            if (!rst && valwr) begin
+                $display("[VAL] #%0d: layn=%0d val=0x%02h", val_count, layn, val);
+                val_count = val_count + 1;
             end
         end
     end
@@ -116,6 +137,7 @@ module tb_rdrop_fsm_max_layer;
 
     initial begin
         start           = 1'b0;
+        nxt             = 1'b0;
         timeout_cnt     = 0;
         max_bcnt_vals   = 9'd0;
         err_code_captured = 8'h00;
@@ -144,19 +166,19 @@ module tb_rdrop_fsm_max_layer;
         repeat (3) @(posedge clk);
 
         // Импульс start на 1 такт
-        @(posedge clk); #1;
+        @(posedge clk);
         start = 1'b1;
-        @(posedge clk); #1;
+        @(posedge clk);
         start = 1'b0;
 
-        // Ожидаем DONE или ERROR, контролируя внутренние длины/счётчик
-        while (uut.state != ST_DONE && uut.state != ST_ERROR) begin
+        // Ожидаем BLOCK_DONE или ERROR, контролируя внутренние длины/счётчик
+        while (uut.state != ST_BLOCK_DONE && uut.state != ST_ERROR) begin
             @(posedge clk); #1;
 
-            if (uut.state == ST_META && uut.meta_len !== 8'd32)
+            if (uut.state == ST_PROCESS_LAYERS && uut.sub_state == 3'd4 && uut.meta_len !== 8'd32)  // SUB_WRITE_META
                 $fatal(1, "[FAIL] meta_len=%0d, ожидалось 32", uut.meta_len);
 
-            if (uut.state == ST_VALS) begin
+            if (uut.state == ST_PROCESS_LAYERS && uut.sub_state == 3'd5) begin  // SUB_READ_VALS
                 if (uut.vals_len !== 9'd256)
                     $fatal(1, "[FAIL] vals_len=%0d, ожидалось 256", uut.vals_len);
                 if (uut.bcnt > max_bcnt_vals)
@@ -165,7 +187,7 @@ module tb_rdrop_fsm_max_layer;
 
             timeout_cnt = timeout_cnt + 1;
             if (timeout_cnt > 5000)
-                $fatal(1, "[FAIL] Таймаут ожидания DONE/ERROR");
+                $fatal(1, "[FAIL] Таймаут ожидания BLOCK_DONE/ERROR");
         end
 
         total_bytes_captured = uut.rd_addr;

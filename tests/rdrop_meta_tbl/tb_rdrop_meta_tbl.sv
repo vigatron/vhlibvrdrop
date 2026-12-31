@@ -145,8 +145,7 @@ module tb_rdrop_meta_tbl;
 
     initial begin
         #5000000;
-        $display("[ERROR] Тестбенч таймаут (watchdog)!");
-        $finish;
+        $fatal(1, "[ERROR] Тестбенч таймаут (watchdog)!");
     end
 
 endmodule

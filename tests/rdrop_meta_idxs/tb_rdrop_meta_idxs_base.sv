@@ -97,7 +97,7 @@ module tb_rdrop_meta_idxs_base #(
         if (meta_wr !== 1'b1) begin
             $display("[FAIL] premeta=%h: meta_wr=%b (ожидалось 1)",
                      PREMETA, meta_wr);
-            $fatal(1, "meta_wr не成立");
+            $fatal(1, "meta_wr не установлен");
         end
 
         // Проверка meta_size

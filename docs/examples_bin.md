@@ -21,3 +21,8 @@ The last file, `tmp/rdrp_tbl_08b.hex`, is needed by the base `tb_rdrop_fsm` (the
 0.8b table). The other real-data testbenches (`rdrop_meta_idxs`,
 `rdrop_meta_tbl`, `rdrop_reso_chain`) do not require `tmp/*.hex` and read data
 from `examples/` or use built-in reference vectors.
+
+The `rdrop_top` example testbenches read `rdrp_tbl.bin` directly from `examples/`
+and load it through the `datatbl`/`datatblen` interface, so they do not require
+`tmp/*.hex`. The only `rdrop_top` test that still uses a hex fixture is the debug
+`tb_rdrop_top_block_handshake`, which uses `tmp/qwen35_08b_1024_rdrp_tbl.hex`.

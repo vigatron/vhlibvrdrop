@@ -1,0 +1,199 @@
+[*]
+[*] GTKWave Analyzer v3.3.116 (w)1999-2023 BSI
+[*]
+[dumpfile] "../../build/tb_rdrop_top_qwen35_08b_1024.vcd"
+[timestart] 0
+[size] 1400 900
+[pos] 100 100
+[sst_width] 300
+[signals_width] 150
+[sst_expanded] 1
+[sst_vpaned_height] 200
+@28
+[color] 0
+tb_rdrop_top_qwen35_08b_1024.u_base.clk
+[color] 0
+tb_rdrop_top_qwen35_08b_1024.u_base.rst
+[color] 3
+tb_rdrop_top_qwen35_08b_1024.u_base.clear
+@22
+[color] 3
+tb_rdrop_top_qwen35_08b_1024.u_base.bsize[3:0]
+[color] 3
+tb_rdrop_top_qwen35_08b_1024.u_base.datatbl[7:0]
+@28
+[color] 3
+tb_rdrop_top_qwen35_08b_1024.u_base.datatblen
+@22
+[color] 3
+tb_rdrop_top_qwen35_08b_1024.u_base.data[7:0]
+@28
+[color] 3
+tb_rdrop_top_qwen35_08b_1024.u_base.dataen
+@22
+[color] 7
+tb_rdrop_top_qwen35_08b_1024.u_base.dataout[7:0]
+@28
+[color] 7
+tb_rdrop_top_qwen35_08b_1024.u_base.datawr
+[color] 7
+tb_rdrop_top_qwen35_08b_1024.u_base.ready
+[color] 7
+tb_rdrop_top_qwen35_08b_1024.u_base.busy
+[color] 7
+tb_rdrop_top_qwen35_08b_1024.u_base.done
+@22
+[color] 7
+tb_rdrop_top_qwen35_08b_1024.u_base.err_code[7:0]
+[color] 0
+tb_rdrop_top_qwen35_08b_1024.u_base.uut.state[2:0]
+[color] 0
+tb_rdrop_top_qwen35_08b_1024.u_base.uut.next_state[2:0]
+[color] 0
+tb_rdrop_top_qwen35_08b_1024.u_base.uut.dec_state[1:0]
+[color] 0
+tb_rdrop_top_qwen35_08b_1024.u_base.uut.dec_state_next[1:0]
+[color] 0
+tb_rdrop_top_qwen35_08b_1024.u_base.uut.byte_cnt[10:0]
+[color] 0
+tb_rdrop_top_qwen35_08b_1024.u_base.uut.block_size_bytes[10:0]
+[color] 0
+tb_rdrop_top_qwen35_08b_1024.u_base.uut.bsize_reg[3:0]
+[color] 0
+tb_rdrop_top_qwen35_08b_1024.u_base.uut.active_layers_max[2:0]
+[color] 0
+tb_rdrop_top_qwen35_08b_1024.u_base.uut.cell_idx[7:0]
+[color] 0
+tb_rdrop_top_qwen35_08b_1024.u_base.uut.byte_in_cell[4:0]
+[color] 0
+tb_rdrop_top_qwen35_08b_1024.u_base.uut.pf_state[1:0]
+@28
+[color] 0
+tb_rdrop_top_qwen35_08b_1024.u_base.uut.pf_valid
+[color] 0
+tb_rdrop_top_qwen35_08b_1024.u_base.uut.cur_valid
+@22
+[color] 0
+tb_rdrop_top_qwen35_08b_1024.u_base.uut.pf_layer[2:0]
+[color] 0
+tb_rdrop_top_qwen35_08b_1024.u_base.uut.pf_cell[7:0]
+@28
+[color] 0
+tb_rdrop_top_qwen35_08b_1024.u_base.uut.pf_bit
+[color] 0
+tb_rdrop_top_qwen35_08b_1024.u_base.uut.rd_pending
+@22
+[color] 0
+tb_rdrop_top_qwen35_08b_1024.u_base.uut.rd_layer[2:0]
+[color] 0
+tb_rdrop_top_qwen35_08b_1024.u_base.uut.up_addr_b[9:0]
+[color] 0
+tb_rdrop_top_qwen35_08b_1024.u_base.uut.up_meta_rd_idx[4:0]
+[color] 0
+tb_rdrop_top_qwen35_08b_1024.u_base.uut.bramL_addr_a[9:0]
+@28
+[color] 0
+tb_rdrop_top_qwen35_08b_1024.u_base.uut.bramL_we_a
+@22
+[color] 0
+tb_rdrop_top_qwen35_08b_1024.u_base.uut.bramL_wdata_a[7:0]
+@28
+[color] 0
+tb_rdrop_top_qwen35_08b_1024.u_base.uut.bramL_re_b
+@22
+[color] 0
+tb_rdrop_top_qwen35_08b_1024.u_base.uut.bramL_addr_b[9:0]
+[color] 0
+tb_rdrop_top_qwen35_08b_1024.u_base.uut.bramL_rdata_b[7:0]
+@28
+[color] 0
+tb_rdrop_top_qwen35_08b_1024.u_base.uut.reso_en_w
+@22
+[color] 0
+tb_rdrop_top_qwen35_08b_1024.u_base.uut.reso_byte_w[7:0]
+[color] 0
+tb_rdrop_top_qwen35_08b_1024.u_base.uut.reso_out[7:0]
+[color] 0
+tb_rdrop_top_qwen35_08b_1024.u_base.uut.datawr_pipe[7:0]
+@28
+[color] 0
+tb_rdrop_top_qwen35_08b_1024.u_base.uut.fsm_start
+[color] 0
+tb_rdrop_top_qwen35_08b_1024.u_base.uut.fsm_nxt
+[color] 0
+tb_rdrop_top_qwen35_08b_1024.u_base.uut.fsm_busy
+[color] 0
+tb_rdrop_top_qwen35_08b_1024.u_base.uut.fsm_done
+@22
+[color] 0
+tb_rdrop_top_qwen35_08b_1024.u_base.uut.fsm_err_code[7:0]
+@28
+[color] 0
+tb_rdrop_top_qwen35_08b_1024.u_base.uut.fsm_valwr
+@22
+[color] 0
+tb_rdrop_top_qwen35_08b_1024.u_base.uut.fsm_layn[2:0]
+[color] 0
+tb_rdrop_top_qwen35_08b_1024.u_base.uut.fsm_val[7:0]
+[color] 0
+tb_rdrop_top_qwen35_08b_1024.u_base.uut.fsm_meta_rd_data_0[7:0]
+[color] 0
+tb_rdrop_top_qwen35_08b_1024.u_base.uut.fsm_meta_rd_data_1[7:0]
+[color] 0
+tb_rdrop_top_qwen35_08b_1024.u_base.uut.fsm_meta_rd_data_2[7:0]
+[color] 0
+tb_rdrop_top_qwen35_08b_1024.u_base.uut.fsm_meta_rd_data_3[7:0]
+[color] 0
+tb_rdrop_top_qwen35_08b_1024.u_base.uut.fsm_meta_rd_data_4[7:0]
+[color] 0
+tb_rdrop_top_qwen35_08b_1024.u_base.uut.fsm_meta_rd_data_5[7:0]
+[color] 0
+tb_rdrop_top_qwen35_08b_1024.u_base.uut.fsm_meta_rd_data_6[7:0]
+[color] 0
+tb_rdrop_top_qwen35_08b_1024.u_base.uut.fsm_meta_rd_data_7[7:0]
+[color] 0
+tb_rdrop_top_qwen35_08b_1024.u_base.uut.fsm_addr_vals0[9:0]
+[color] 0
+tb_rdrop_top_qwen35_08b_1024.u_base.uut.fsm_addr_vals1[9:0]
+[color] 0
+tb_rdrop_top_qwen35_08b_1024.u_base.uut.fsm_addr_vals2[9:0]
+[color] 0
+tb_rdrop_top_qwen35_08b_1024.u_base.uut.fsm_addr_vals3[9:0]
+[color] 0
+tb_rdrop_top_qwen35_08b_1024.u_base.uut.fsm_addr_vals4[9:0]
+[color] 0
+tb_rdrop_top_qwen35_08b_1024.u_base.uut.fsm_addr_vals5[9:0]
+[color] 0
+tb_rdrop_top_qwen35_08b_1024.u_base.uut.fsm_addr_vals6[9:0]
+[color] 0
+tb_rdrop_top_qwen35_08b_1024.u_base.uut.fsm_addr_vals7[9:0]
+[color] 0
+tb_rdrop_top_qwen35_08b_1024.u_base.uut.load_addr[9:0]
+@28
+[color] 0
+tb_rdrop_top_qwen35_08b_1024.u_base.uut.clear_d
+[color] 0
+tb_rdrop_top_qwen35_08b_1024.u_base.uut.tbl_processing
+[color] 0
+tb_rdrop_top_qwen35_08b_1024.u_base.uut.first_block_done
+[color] 0
+tb_rdrop_top_qwen35_08b_1024.u_base.uut.tbl_done
+@22
+[color] 0
+tb_rdrop_top_qwen35_08b_1024.u_base.uut.G_DVAL[0].u_dval.outval[7:0]
+[color] 0
+tb_rdrop_top_qwen35_08b_1024.u_base.uut.G_DVAL[1].u_dval.outval[7:0]
+[color] 0
+tb_rdrop_top_qwen35_08b_1024.u_base.uut.G_DVAL[2].u_dval.outval[7:0]
+[color] 0
+tb_rdrop_top_qwen35_08b_1024.u_base.uut.G_DVAL[3].u_dval.outval[7:0]
+[color] 0
+tb_rdrop_top_qwen35_08b_1024.u_base.uut.G_DVAL[4].u_dval.outval[7:0]
+[color] 0
+tb_rdrop_top_qwen35_08b_1024.u_base.uut.G_DVAL[5].u_dval.outval[7:0]
+[color] 0
+tb_rdrop_top_qwen35_08b_1024.u_base.uut.G_DVAL[6].u_dval.outval[7:0]
+[color] 0
+tb_rdrop_top_qwen35_08b_1024.u_base.uut.G_DVAL[7].u_dval.outval[7:0]
+[pattern_trace] 1
+[pattern_trace] 0

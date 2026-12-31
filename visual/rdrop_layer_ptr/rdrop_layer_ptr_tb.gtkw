@@ -1,0 +1,31 @@
+[*]
+[*] GTKWave Analyzer v3.3.116 (w)1999-2023 BSI
+[*]
+[dumpfile] "../../build/rdrop_layer_ptr_tb.vcd"
+[timestart] 0
+[size] 1200 800
+[pos] 100 100
+[sst_width] 250
+[signals_width] 150
+[sst_expanded] 1
+[sst_vpaned_height] 160
+@28
+tb_rdrop_layer_ptr.clk
+tb_rdrop_layer_ptr.rst
+[color] 3
+tb_rdrop_layer_ptr.inaddr[9:0]
+[color] 3
+tb_rdrop_layer_ptr.set_addr_pre
+tb_rdrop_layer_ptr.set_addr_meta
+tb_rdrop_layer_ptr.set_addr_vals
+[color] 3
+tb_rdrop_layer_ptr.incptr_pre
+tb_rdrop_layer_ptr.incptr_meta
+tb_rdrop_layer_ptr.incptr_vals
+@22
+[color] 7
+tb_rdrop_layer_ptr.addr_pre[9:0]
+tb_rdrop_layer_ptr.addr_meta[9:0]
+tb_rdrop_layer_ptr.addr_vals[9:0]
+[pattern_trace] 1
+[pattern_trace] 0

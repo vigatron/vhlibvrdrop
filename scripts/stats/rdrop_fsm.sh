@@ -28,7 +28,7 @@ PROJECT_DIR="$(cd "${SCRIPT_DIR}/../.." && pwd)"
 
 OUT_REL="build/stats/rdrop_fsm_xc6s"
 LOG_REL="logs/rdrop_fsm_stats.log"
-SRC_REL="src/rdrop_fsm/rdrop_fsm.v"
+SRC_REL="src/rdrop_meta_idxs/rdrop_meta_idxs.v src/rdrop_meta_tbl/rdrop_meta_tbl.v src/rdrop_layer_ptr/rdrop_layer_ptr.v src/rdrop_fsm/rdrop_fsm.v"
 TIMING_REL="scripts/stats/xc6s_timing_cells.v"
 ANALYZE_REL="scripts/stats/sta_analyze.py"
 
@@ -82,7 +82,7 @@ run_stats() {
 
     echo "[stats] 4/5 Yosys STA с timing-моделью XC6SLX9-2 (-2, DS162)..."
     run_yosys "${OUT_REL}/yosys_sta_ds162.log" \
-        "read_verilog ${SRC_REL}; synth_xilinx -family xc6s -top rdrop_fsm -noiopad; read_verilog -lib -specify -overwrite ${TIMING_REL}; connect -set rst 1'b0; connect -set start 1'b0; connect -set bramL_rdata_b 8'd0; connect -set bramR_rdata_b 8'd0; sta"
+        "read_verilog ${SRC_REL}; synth_xilinx -family xc6s -top rdrop_fsm -noiopad; flatten; read_verilog -lib -specify -overwrite ${TIMING_REL}; connect -set rst 1'b0; connect -set start 1'b0; connect -set nxt 1'b0; connect -set bramL_rdata_b 8'd0; connect -set meta_rd_idx 5'd0; sta"
 
     echo "[stats] 5/5 Разбор критических путей..."
     python3 "${ANALYZE_REL}" "${OUT_REL}/rdrop_fsm_xc6s.json" \

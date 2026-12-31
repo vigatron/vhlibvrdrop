@@ -76,7 +76,7 @@ module tb_rdrop_meta_idxs_qwen35_08b_1024;
             for (k = 0; k < exp_nidx; k = k + 1) begin
                 if (meta_wr !== 1'b1) begin
                     $display("[FAIL] premeta=%h: шаг %0d: meta_wr=%b", pm, k, meta_wr);
-                    $fatal(1, "meta_wr не成立");
+                    $fatal(1, "meta_wr не установлен");
                 end
                 case (k)
                     0: if (meta_idx !== exp_idx0) begin
