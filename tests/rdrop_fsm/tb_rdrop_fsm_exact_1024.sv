@@ -1,7 +1,7 @@
 `timescale 1ns/1ps
 
 // ===========================================================================
-// tb_rdrop_fsm_exact_1024 — таблица ровно на 1024 байта BRAM.
+// tb_rdrop_fsm_exact_1024 — таблица ровно на 1024 байта BRAM (multi-block).
 //
 // layers = 4:
 //   слои 0..2 — максимальные по 292 байта (4+32+256);
@@ -10,22 +10,27 @@
 //               reso = 111 байт.
 // Итого: 1 + 3×292 + 4 + 32 + 111 = 1024 байта.
 // Последнее чтение идёт по адресу 1023; выхода за BRAM нет — FSM должен
-// завершиться DONE с err_code=0, rd_addr=1024.
+// завершиться BLOCK_DONE с err_code=0, rd_addr=1024.
 //
 // Стандарт: SystemVerilog-2012, компиляция через iverilog -g2012.
 // ===========================================================================
 module tb_rdrop_fsm_exact_1024;
 
-    localparam [2:0] ST_DONE  = 3'd5;
-    localparam [2:0] ST_ERROR = 3'd6;
+    localparam [3:0] ST_IDLE           = 4'd0;
+    localparam [3:0] ST_LOAD_BLOCK_PTRS = 4'd1;
+    localparam [3:0] ST_PROCESS_LAYERS  = 4'd2;
+    localparam [3:0] ST_BLOCK_DONE      = 4'd3;
+    localparam [3:0] ST_ERROR           = 4'd4;
 
     reg         clk   = 1'b0;
     reg         rst   = 1'b1;
     reg         start = 1'b0;
+    reg         nxt   = 1'b0;
 
     wire        busy;
     wire        done;
     wire [7:0]  err_code;
+    wire [7:0]  blocknr;
 
     wire        bramL_we_a;
     wire [9:0]  bramL_addr_a;
@@ -34,12 +39,9 @@ module tb_rdrop_fsm_exact_1024;
     wire [9:0]  bramL_addr_b;
     wire [7:0]  bramL_rdata_b;
 
-    wire        bramR_we_a;
-    wire [9:0]  bramR_addr_a;
-    wire [7:0]  bramR_wdata_a;
-    wire        bramR_re_b;
-    wire [9:0]  bramR_addr_b;
-    wire [7:0]  bramR_rdata_b = 8'h00;
+    wire        valwr;
+    wire [2:0]  layn;
+    wire [7:0]  val;
 
     DPORT_RAM_1024x8 bramL (
         .clk       (clk),
@@ -55,21 +57,20 @@ module tb_rdrop_fsm_exact_1024;
         .clk          (clk),
         .rst          (rst),
         .start        (start),
+        .nxt          (nxt),
         .busy         (busy),
         .done         (done),
         .err_code     (err_code),
+        .blocknr      (blocknr),
         .bramL_we_a   (bramL_we_a),
         .bramL_addr_a (bramL_addr_a),
         .bramL_wdata_a(bramL_wdata_a),
         .bramL_re_b   (bramL_re_b),
         .bramL_addr_b (bramL_addr_b),
         .bramL_rdata_b(bramL_rdata_b),
-        .bramR_we_a   (bramR_we_a),
-        .bramR_addr_a (bramR_addr_a),
-        .bramR_wdata_a(bramR_wdata_a),
-        .bramR_re_b   (bramR_re_b),
-        .bramR_addr_b (bramR_addr_b),
-        .bramR_rdata_b(bramR_rdata_b)
+        .valwr        (valwr),
+        .layn         (layn),
+        .val          (val)
     );
 
     initial begin
@@ -82,21 +83,41 @@ module tb_rdrop_fsm_exact_1024;
         $dumpvars(0, tb_rdrop_fsm_exact_1024);
     end
 
-    // Контроль контрактов busy/done и запрет чтения при overflow
-    always @(negedge clk) begin
+    // Контроль контрактов busy/done/valwr и запрет чтения при overflow
+    // Проверка на posedge clk (после обновления регистров)
+    always @(posedge clk) begin
         if (!rst) begin
-            if (busy !== ((uut.state == 3'd1) || (uut.state == 3'd2) ||
-                          (uut.state == 3'd3) || (uut.state == 3'd4))) begin
+            // busy соответствует state
+            if (busy !== ((uut.state == 4'd1) || (uut.state == 4'd2) || (uut.state == 4'd3))) begin
                 $display("[FAIL] busy=%b не соответствует state=%0d", busy, uut.state);
                 $fatal(1, "Нарушение контракта busy");
             end
-            if (done !== (uut.state == ST_DONE)) begin
+            // done пульс 1 такт в ST_BLOCK_DONE
+            if (done !== (uut.state == 4'd3)) begin
                 $display("[FAIL] done=%b не соответствует state=%0d", done, uut.state);
                 $fatal(1, "Нарушение контракта done");
+            end
+            // valwr может быть 1 в SUB_READ_VALS (5)
+            // Запрещаем только в IDLE (0), LOAD_BLOCK_PTRS (1), ERROR (4)
+            if (valwr && ((uut.state == 4'd0) || (uut.state == 4'd1) || (uut.state == 4'd4))) begin
+                $display("[FAIL] valwr=%b в недопустимом state=%0d", valwr, uut.state);
+                $fatal(1, "Нарушение контракта valwr");
             end
             if (uut.rd_addr[10] && bramL_re_b) begin
                 $fatal(1, "[FAIL] bramL_re_b=1 при rd_addr=%0d (выход за BRAM)",
                        uut.rd_addr);
+            end
+        end
+    end
+
+    // Мониторинг VAL-стрима
+    integer val_count;
+    initial begin
+        val_count = 0;
+        forever @(posedge clk) begin
+            if (!rst && valwr) begin
+                $display("[VAL] #%0d: layn=%0d val=0x%02h", val_count, layn, val);
+                val_count = val_count + 1;
             end
         end
     end
@@ -109,6 +130,7 @@ module tb_rdrop_fsm_exact_1024;
 
     initial begin
         start = 1'b0;
+        nxt   = 1'b0;
         timeout_cnt = 0;
         err_code_captured = 8'h00;
         rd_addr_captured = 11'd0;
@@ -150,24 +172,24 @@ module tb_rdrop_fsm_exact_1024;
 
         repeat (3) @(posedge clk);
 
-        @(posedge clk); #1;
+        @(posedge clk);
         start = 1'b1;
-        @(posedge clk); #1;
+        @(posedge clk);
         start = 1'b0;
 
-        while (uut.state != ST_DONE && uut.state != ST_ERROR) begin
+        while (uut.state != ST_BLOCK_DONE && uut.state != ST_ERROR) begin
             @(posedge clk); #1;
             timeout_cnt = timeout_cnt + 1;
             if (timeout_cnt > 5000)
-                $fatal(1, "[FAIL] Таймаут ожидания DONE/ERROR");
+                $fatal(1, "[FAIL] Таймаут ожидания BLOCK_DONE/ERROR");
         end
 
         err_code_captured = err_code;
         rd_addr_captured  = uut.rd_addr;
         layers_captured   = uut.layers;
 
-        if (uut.state != ST_DONE)
-            $fatal(1, "[FAIL] ожидалось DONE, получено state=%0d err=%0d",
+        if (uut.state != ST_BLOCK_DONE)
+            $fatal(1, "[FAIL] ожидалось BLOCK_DONE, получено state=%0d err=%0d",
                    uut.state, err_code_captured);
         if (err_code_captured != 8'd0)
             $fatal(1, "[FAIL] err_code=%0d, ожидалось 0", err_code_captured);

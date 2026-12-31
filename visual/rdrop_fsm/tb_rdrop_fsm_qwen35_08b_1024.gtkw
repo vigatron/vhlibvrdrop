@@ -10,25 +10,142 @@
 [sst_expanded] 1
 [sst_vpaned_height] 160
 @28
+[color] 0
 tb_rdrop_fsm_qwen35_08b_1024.u_base.clk
+[color] 0
 tb_rdrop_fsm_qwen35_08b_1024.u_base.rst
+[color] 3
 tb_rdrop_fsm_qwen35_08b_1024.u_base.start
+[color] 3
+tb_rdrop_fsm_qwen35_08b_1024.u_base.nxt
+@22
+[color] 3
+tb_rdrop_fsm_qwen35_08b_1024.u_base.bramL_rdata_b[7:0]
+@28
+[color] 7
 tb_rdrop_fsm_qwen35_08b_1024.u_base.busy
+[color] 7
 tb_rdrop_fsm_qwen35_08b_1024.u_base.done
 @22
+[color] 7
 tb_rdrop_fsm_qwen35_08b_1024.u_base.err_code[7:0]
+[color] 7
+tb_rdrop_fsm_qwen35_08b_1024.u_base.blocknr[7:0]
 @28
-tb_rdrop_fsm_qwen35_08b_1024.u_base.bramL_re_b
-@24
-tb_rdrop_fsm_qwen35_08b_1024.u_base.bramL_addr_b[9:0]
+[color] 7
+tb_rdrop_fsm_qwen35_08b_1024.u_base.bramL_we_a
 @22
-tb_rdrop_fsm_qwen35_08b_1024.u_base.bramL_rdata_b[7:0]
-@24
-tb_rdrop_fsm_qwen35_08b_1024.u_base.uut.state[2:0]
-tb_rdrop_fsm_qwen35_08b_1024.u_base.uut.bcnt[7:0]
-tb_rdrop_fsm_qwen35_08b_1024.u_base.uut.rd_addr[9:0]
+[color] 7
+tb_rdrop_fsm_qwen35_08b_1024.u_base.bramL_addr_a[9:0]
+[color] 7
+tb_rdrop_fsm_qwen35_08b_1024.u_base.bramL_wdata_a[7:0]
+@28
+[color] 7
+tb_rdrop_fsm_qwen35_08b_1024.u_base.bramL_re_b
+@22
+[color] 7
+tb_rdrop_fsm_qwen35_08b_1024.u_base.bramL_addr_b[9:0]
+@28
+[color] 7
+tb_rdrop_fsm_qwen35_08b_1024.u_base.valwr
+@22
+[color] 7
+tb_rdrop_fsm_qwen35_08b_1024.u_base.layn[2:0]
+[color] 7
+tb_rdrop_fsm_qwen35_08b_1024.u_base.val[7:0]
+[color] 0
+tb_rdrop_fsm_qwen35_08b_1024.u_base.uut.state[3:0]
+[color] 0
+tb_rdrop_fsm_qwen35_08b_1024.u_base.uut.sub_state[2:0]
+@28
+[color] 0
+tb_rdrop_fsm_qwen35_08b_1024.u_base.uut.discovery_mode
+@22
+[color] 0
+tb_rdrop_fsm_qwen35_08b_1024.u_base.uut.rd_addr[10:0]
+[color] 0
+tb_rdrop_fsm_qwen35_08b_1024.u_base.uut.bcnt[8:0]
+[color] 0
 tb_rdrop_fsm_qwen35_08b_1024.u_base.uut.layers[7:0]
+[color] 0
+tb_rdrop_fsm_qwen35_08b_1024.u_base.uut.layer_idx[7:0]
+[color] 0
 tb_rdrop_fsm_qwen35_08b_1024.u_base.uut.meta_len[7:0]
-tb_rdrop_fsm_qwen35_08b_1024.u_base.uut.vals_len[7:0]
+[color] 0
+tb_rdrop_fsm_qwen35_08b_1024.u_base.uut.vals_len[8:0]
+[color] 0
+tb_rdrop_fsm_qwen35_08b_1024.u_base.uut.popcnt_acc[8:0]
+[color] 0
+tb_rdrop_fsm_qwen35_08b_1024.u_base.uut.premeta_reg[31:0]
+[color] 0
+tb_rdrop_fsm_qwen35_08b_1024.u_base.uut.premeta_byte_cnt[1:0]
+[color] 0
+tb_rdrop_fsm_qwen35_08b_1024.u_base.uut.block_start_addr[10:0]
+@28
+[color] 0
+tb_rdrop_fsm_qwen35_08b_1024.u_base.uut.re_b_d
+[color] 0
+tb_rdrop_fsm_qwen35_08b_1024.u_base.uut.read_req
+[color] 0
+tb_rdrop_fsm_qwen35_08b_1024.u_base.uut.addr_overflow
+[color] 0
+tb_rdrop_fsm_qwen35_08b_1024.u_base.uut.in_read_vals
+@22
+[color] 0
+tb_rdrop_fsm_qwen35_08b_1024.u_base.uut.layer_ptr_inaddr[9:0]
+@28
+[color] 0
+tb_rdrop_fsm_qwen35_08b_1024.u_base.uut.meta_wr_d
+@22
+[color] 0
+tb_rdrop_fsm_qwen35_08b_1024.u_base.uut.meta_idx_d[7:0]
+[color] 0
+tb_rdrop_fsm_qwen35_08b_1024.u_base.uut.layer_ptr_addr_pre_0[9:0]
+[color] 0
+tb_rdrop_fsm_qwen35_08b_1024.u_base.uut.layer_ptr_addr_meta_0[9:0]
+[color] 0
+tb_rdrop_fsm_qwen35_08b_1024.u_base.uut.layer_ptr_addr_vals_0[9:0]
+[color] 0
+tb_rdrop_fsm_qwen35_08b_1024.u_base.uut.layer_ptr_addr_pre_1[9:0]
+[color] 0
+tb_rdrop_fsm_qwen35_08b_1024.u_base.uut.layer_ptr_addr_meta_1[9:0]
+[color] 0
+tb_rdrop_fsm_qwen35_08b_1024.u_base.uut.layer_ptr_addr_vals_1[9:0]
+[color] 0
+tb_rdrop_fsm_qwen35_08b_1024.u_base.uut.layer_ptr_addr_pre_2[9:0]
+[color] 0
+tb_rdrop_fsm_qwen35_08b_1024.u_base.uut.layer_ptr_addr_meta_2[9:0]
+[color] 0
+tb_rdrop_fsm_qwen35_08b_1024.u_base.uut.layer_ptr_addr_vals_2[9:0]
+[color] 0
+tb_rdrop_fsm_qwen35_08b_1024.u_base.uut.layer_ptr_addr_pre_3[9:0]
+[color] 0
+tb_rdrop_fsm_qwen35_08b_1024.u_base.uut.layer_ptr_addr_meta_3[9:0]
+[color] 0
+tb_rdrop_fsm_qwen35_08b_1024.u_base.uut.layer_ptr_addr_vals_3[9:0]
+[color] 0
+tb_rdrop_fsm_qwen35_08b_1024.u_base.uut.layer_ptr_addr_pre_4[9:0]
+[color] 0
+tb_rdrop_fsm_qwen35_08b_1024.u_base.uut.layer_ptr_addr_meta_4[9:0]
+[color] 0
+tb_rdrop_fsm_qwen35_08b_1024.u_base.uut.layer_ptr_addr_vals_4[9:0]
+[color] 0
+tb_rdrop_fsm_qwen35_08b_1024.u_base.uut.layer_ptr_addr_pre_5[9:0]
+[color] 0
+tb_rdrop_fsm_qwen35_08b_1024.u_base.uut.layer_ptr_addr_meta_5[9:0]
+[color] 0
+tb_rdrop_fsm_qwen35_08b_1024.u_base.uut.layer_ptr_addr_vals_5[9:0]
+[color] 0
+tb_rdrop_fsm_qwen35_08b_1024.u_base.uut.layer_ptr_addr_pre_6[9:0]
+[color] 0
+tb_rdrop_fsm_qwen35_08b_1024.u_base.uut.layer_ptr_addr_meta_6[9:0]
+[color] 0
+tb_rdrop_fsm_qwen35_08b_1024.u_base.uut.layer_ptr_addr_vals_6[9:0]
+[color] 0
+tb_rdrop_fsm_qwen35_08b_1024.u_base.uut.layer_ptr_addr_pre_7[9:0]
+[color] 0
+tb_rdrop_fsm_qwen35_08b_1024.u_base.uut.layer_ptr_addr_meta_7[9:0]
+[color] 0
+tb_rdrop_fsm_qwen35_08b_1024.u_base.uut.layer_ptr_addr_vals_7[9:0]
 [pattern_trace] 1
 [pattern_trace] 0

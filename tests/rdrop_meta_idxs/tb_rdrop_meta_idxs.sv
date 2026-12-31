@@ -93,7 +93,7 @@ module tb_rdrop_meta_idxs;
                 if (meta_wr !== 1'b1) begin
                     $display("[FAIL] premeta=%h: шаг %0d: meta_wr=%b (ожидалось 1)",
                              pm, k, meta_wr);
-                    $fatal(1, "meta_wr не成立 на шаге");
+                    $fatal(1, "meta_wr не установлен на шаге");
                 end
                 case (k)
                     0: begin

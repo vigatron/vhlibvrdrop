@@ -16,6 +16,8 @@ from collections import defaultdict, deque
 from pathlib import Path
 
 DEFAULT_JSON = "build/stats/rdrop_fsm_xc6s/rdrop_fsm_xc6s.json"
+DEFAULT_MODULE = "rdrop_fsm"
+FF_TYPES = ("FDCE", "FDRE", "FDPE", "FDSE")
 
 # Задержки ячеек, ns (XC6SLX9-2, DS162 Table 39, max)
 T_LUT = 0.380
@@ -37,9 +39,9 @@ DI_TO_CO = [TAXCY[i] - (3 - i) * CARRY_PROP for i in range(4)]
 S_TO_O = [0.15] * 4
 
 
-def load_design(path: Path):
+def load_design(path: Path, module_name: str = DEFAULT_MODULE):
     data = json.loads(path.read_text(encoding="utf-8"))
-    return data["modules"]["rdrop_fsm"]
+    return data["modules"][module_name]
 
 
 def build_bit_names(module):
@@ -76,11 +78,11 @@ def build_graph(module, bit_name):
 
     endpoints = defaultdict(list)
     for cname, cell in cells.items():
-        if cell["type"] != "FDCE":
+        if cell["type"] not in FF_TYPES:
             continue
         con = cell["connections"]
         q = con["Q"][0]
-        sources[q] = (0.64, f"FDCE {cname} TCKO", "ff")
+        sources[q] = (0.64, f"{cell['type']} {cname} TCKO", "ff")
         for pin, setup in (("D", 0.74), ("CE", 0.59)):
             for bit in con.get(pin, []):
                 if isinstance(bit, int):
@@ -227,11 +229,12 @@ def print_path(path, start, bit_name, sources, include_net=False):
 
 def main():
     json_path = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(DEFAULT_JSON)
+    module_name = sys.argv[2] if len(sys.argv) > 2 else DEFAULT_MODULE
     if not json_path.is_file():
         print(f"[sta_analyze] ОШИБКА: файл не найден: {json_path}")
         sys.exit(1)
 
-    module = load_design(json_path)
+    module = load_design(json_path, module_name)
     bit_name = build_bit_names(module)
     sources, endpoints, edges = build_graph(module, bit_name)
 
@@ -246,44 +249,53 @@ def main():
     res_ff = collect_scores(ff_dist, ff_prev, endpoints, bit_name)
     res_in = collect_scores(in_dist, in_prev, endpoints, bit_name)
 
-    if not res_ff:
-        print("[sta_analyze] ОШИБКА: не найдено путей reg -> reg")
-        sys.exit(1)
-
     print("=== XC6SLX9-2 DS162 -2 cell-delay model (no routing) ===")
-    print(f"Max reg->reg period (Tco+logic+Tsetup): {res_ff[0][0]:.3f} ns "
-          f"-> Fmax <= {1000.0 / res_ff[0][0]:.1f} MHz")
-    print(f"Max input->reg arrival (input=0 + logic + setup): {res_in[0][0]:.3f} ns")
+    if res_ff:
+        print(f"Max reg->reg period (Tco+logic+Tsetup): {res_ff[0][0]:.3f} ns "
+              f"-> Fmax <= {1000.0 / res_ff[0][0]:.1f} MHz")
+    else:
+        print("Max reg->reg period: n/a (no internal reg -> reg paths)")
+    if res_in:
+        print(f"Max input->reg arrival (input=0 + logic + setup): {res_in[0][0]:.3f} ns")
+    else:
+        print("Max input->reg arrival: n/a (no input -> reg paths)")
 
-    # Уникальные стартовые цепи (разные start net)
-    print("\nTop reg->reg paths (unique start nets):")
-    seen = set()
-    shown = 0
-    for total, bit, pin, cname, setup, start, path in res_ff:
-        key = bit_name(start)
-        if key in seen:
-            continue
-        seen.add(key)
-        shown += 1
-        print(f"  {total:.3f} ns  {bit_name(start)} -> {cname}.{pin} "
-              f"({len(path)} comb cells)")
-        if shown >= 6:
-            break
+    if res_ff:
+        # Уникальные стартовые цепи (разные start net)
+        print("\nTop reg->reg paths (unique start nets):")
+        seen = set()
+        shown = 0
+        for total, bit, pin, cname, setup, start, path in res_ff:
+            key = bit_name(start)
+            if key in seen:
+                continue
+            seen.add(key)
+            shown += 1
+            print(f"  {total:.3f} ns  {bit_name(start)} -> {cname}.{pin} "
+                  f"({len(path)} comb cells)")
+            if shown >= 6:
+                break
 
-    print("\nCritical path breakdown:")
-    total, bit, pin, cname, setup, start, path = res_ff[0]
-    print(f"  endpoint: {cname}.{pin}, setup {setup:.3f} ns, total {total:.3f} ns")
-    print_path(path, start, bit_name, sources)
-    print(f"    +{setup:.3f} ns  FDCE {pin} setup")
+        print("\nCritical path breakdown:")
+        total, bit, pin, cname, setup, start, path = res_ff[0]
+        print(f"  endpoint: {cname}.{pin}, setup {setup:.3f} ns, total {total:.3f} ns")
+        print_path(path, start, bit_name, sources)
+        print(f"    +{setup:.3f} ns  FDCE {pin} setup")
 
-    # Второй уникальный стартовый путь
-    for total2, bit2, pin2, cname2, setup2, start2, path2 in res_ff:
-        if bit_name(start2) != bit_name(start):
-            print("\nSecond reg->reg path:")
-            print(f"  endpoint: {cname2}.{pin2}, total {total2:.3f} ns")
-            print_path(path2, start2, bit_name, sources)
-            print(f"    +{setup2:.3f} ns  FDCE {pin2} setup")
-            break
+        # Второй уникальный стартовый путь
+        for total2, bit2, pin2, cname2, setup2, start2, path2 in res_ff:
+            if bit_name(start2) != bit_name(start):
+                print("\nSecond reg->reg path:")
+                print(f"  endpoint: {cname2}.{pin2}, total {total2:.3f} ns")
+                print_path(path2, start2, bit_name, sources)
+                print(f"    +{setup2:.3f} ns  FDCE {pin2} setup")
+                break
+    elif res_in:
+        print("\nCritical input->reg path breakdown:")
+        total, bit, pin, cname, setup, start, path = res_in[0]
+        print(f"  endpoint: {cname}.{pin}, setup {setup:.3f} ns, total {total:.3f} ns")
+        print_path(path, start, bit_name, sources)
+        print(f"    +{setup:.3f} ns  FDCE {pin} setup")
 
     # Пути reg -> output
     out_bits = {}

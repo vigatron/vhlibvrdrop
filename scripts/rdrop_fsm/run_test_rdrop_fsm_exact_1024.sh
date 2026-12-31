@@ -8,7 +8,7 @@
 DUT=rdrop_fsm
 NAME=tb_rdrop_fsm_exact_1024
 GTKW_NAME=tb_rdrop_fsm_exact_1024
-SRC=(src/bram/dport_ram_1024x8.v src/rdrop_fsm/rdrop_fsm.v)
+SRC=(src/bram/dport_ram_1024x8.v src/rdrop_meta_idxs/rdrop_meta_idxs.v src/rdrop_meta_tbl/rdrop_meta_tbl.v src/rdrop_layer_ptr/rdrop_layer_ptr.v src/rdrop_fsm/rdrop_fsm.v)
 TB=tests/rdrop_fsm/tb_rdrop_fsm_exact_1024.sv
 RESULT_MODE=passed
 

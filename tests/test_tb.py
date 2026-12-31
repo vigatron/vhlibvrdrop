@@ -28,11 +28,9 @@ HEX_FIXTURES = {
 
 
 def discover_tb_scripts() -> list[Path]:
-    return sorted(
-        path
-        for path in ROOT.glob("scripts/*/run_test_*.sh")
-        if path.is_file()
-    )
+    scripts = list(ROOT.glob("scripts/*/run_test_*.sh"))
+    scripts += list(ROOT.glob("scripts/*/run_test.sh"))
+    return sorted({path for path in scripts if path.is_file()})
 
 
 def prepare_hex_fixtures() -> None:
@@ -101,6 +99,23 @@ def check_tb_result(returncode: int | None, output: str) -> list[str]:
     return problems
 
 
+def discover_example_dirs() -> list[Path]:
+    return sorted(
+        path
+        for path in (ROOT / "examples").glob("*/rdrop")
+        if path.is_dir()
+    )
+
+
+def discover_rdrop_top_wrappers() -> list[Path]:
+    excluded = {"tb_rdrop_top_base.sv", "tb_rdrop_top_block_handshake.sv"}
+    return sorted(
+        path
+        for path in (ROOT / "tests" / "rdrop_top").glob("tb_rdrop_top_*.sv")
+        if path.name not in excluded
+    )
+
+
 class TestTestbenches(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
@@ -110,6 +125,49 @@ class TestTestbenches(unittest.TestCase):
     def test_tb_scripts_found(self) -> None:
         self.assertTrue(
             self.scripts, "Не найдены скрипты scripts/*/run_test_*.sh"
+        )
+
+    def test_rdrop_top_examples_covered(self) -> None:
+        """Каждый examples/*/rdrop должен иметь полноценный rdrop_top-тест."""
+        examples = discover_example_dirs()
+        self.assertTrue(examples, "Не найдены каталоги examples/*/rdrop")
+        wrappers = discover_rdrop_top_wrappers()
+        runner_path = ROOT / "scripts" / "rdrop_top" / "run_test.sh"
+        runner_text = runner_path.read_text(encoding="utf-8")
+        problems: list[str] = []
+
+        for example in examples:
+            required = ("rdrp_tbl.bin", "rdrp_out.bin", "rdrp_src.bin")
+            missing_files = [name for name in required if not (example / name).is_file()]
+            if missing_files:
+                problems.append(
+                    f"{example.relative_to(ROOT)}: нет файлов {', '.join(missing_files)}"
+                )
+                continue
+
+            rel_tbl = (example / "rdrp_tbl.bin").relative_to(ROOT).as_posix()
+            rel_out = (example / "rdrp_out.bin").relative_to(ROOT).as_posix()
+            rel_src = (example / "rdrp_src.bin").relative_to(ROOT).as_posix()
+            matching = []
+            for wrapper in wrappers:
+                text = wrapper.read_text(encoding="utf-8")
+                if rel_tbl in text and rel_out in text and rel_src in text:
+                    matching.append(wrapper)
+
+            if not matching:
+                problems.append(
+                    f"{example.relative_to(ROOT)}: нет тестбенча rdrop_top"
+                )
+                continue
+            if not any(wrapper.stem in runner_text for wrapper in matching):
+                problems.append(
+                    f"{example.relative_to(ROOT)}: тестбенч "
+                    f"{matching[0].stem} не указан в {runner_path.relative_to(ROOT)}"
+                )
+
+        self.assertFalse(
+            problems,
+            "Не покрыты example-тестами rdrop_top:\n" + "\n".join(problems),
         )
 
     def test_run_all_testbenches(self) -> None:

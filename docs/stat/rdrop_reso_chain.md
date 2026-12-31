@@ -55,10 +55,10 @@ Synthesis: `synth_xilinx -family xc6s -top rdrop_reso_chain`.
 | LUT5 | 32 |
 | LUT6 | 16 |
 | **Total LUT** | **152** |
-| FDRE (FF) | 64 |
+| FDRE (FF) | 288 |
 | CARRY4 | 16 |
 | BUFG | 1 |
-| **Cells** | **233** |
+| **Cells** | **457** |
 | LC estimate | ~100 |
 
 ### Single rdrop_reso Instance (without I/O)
@@ -79,20 +79,20 @@ Synthesis: `synth_xilinx -family xc6s -top rdrop_reso_chain`.
 | Resource | Count |
 |--------|-----------:|
 | Total LUT | 152 |
-| FDRE (FF) | 64 |
+| FDRE (FF) | 288 |
 | CARRY4 | 16 |
 | BUFG | 1 |
 | IBUF | 75 |
 | OBUF | 8 |
-| **Cells** | **316** |
+| **Cells** | **540** |
 | LC estimate | ~100 |
 
 ### Wires
 
 | Parameter | Core | With I/O |
 |----------|-----:|------:|
-| Wires | 181 | 194 |
-| Wire bits | 740 | 831 |
+| Wires | 209 | 222 |
+| Wire bits | 964 | 1055 |
 
 ## 3. Delays and Fmax
 
@@ -109,12 +109,12 @@ have the same delay of 2.940 ns.
 
 ### Critical Path
 
-Chain: `out_lay1[0]` (RESO layer 1 output register) → LUT2 → CARRY4 →
+Chain: `vadd_d[6][0]` (layer 0 vadd delay line) → LUT2 → CARRY4 →
 CARRY4 → LUT4 → D of the `u_lay0` output register.
 
 | Stage | Delay |
 |------|---------:|
-| FDRE TCKO (`out_lay1[0]`) | 0.640 ns |
+| FDRE TCKO (`vadd_d[6][0]`) | 0.640 ns |
 | LUT2 `I0 → O` | 0.380 ns |
 | CARRY4 `S[0] → CO[3]` | 0.340 ns |
 | CARRY4 `CI/CYINIT → O[1]` | 0.460 ns |
@@ -124,6 +124,9 @@ CARRY4 → LUT4 → D of the `u_lay0` output register.
 
 `reso_out` is driven directly from the layer 0 output register (`FDRE`),
 so the reg → output path contains only TCKO (0.640 ns).
+
+Per-stage `reso_vadd` delay lines add 28 bytes = 224 FF (64 → 288 FF total)
+so that each stage uses the `upval` of the same cell as the byte it processes.
 
 ## 4. Methodology and Limitations
 
@@ -176,7 +179,8 @@ Generation:
 ```
 
 Opening: `./scripts/gtkwave.sh <tb_name>` or
-`./scripts/rdrop_reso_chain/run_test_<tb_name>.sh wave`.
+`./scripts/rdrop_reso_chain/run_test_rdrop_reso_chain_<example>.sh wave`
+(for example, `run_test_rdrop_reso_chain_qwen35_08b_1024.sh`).
 
 Signal order: `clk`, `rst`, inputs, `reso_out` output, then internal stage outputs
 `out_lay7..out_lay1`. Inputs are highlighted in yellow, the `reso_out` output in

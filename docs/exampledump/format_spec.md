@@ -19,6 +19,9 @@ correction tables (`upval`) used during restoration (Apply).
 - **Offset:** `0x00`
 - **Length:** 1 byte
 - **Value:** number of layers, allowed range 1..16 (`MAX_LAYERS=16`).
+- **Implementation note:** the current DUT implementation (`rdrop_fsm` /
+  `rdrop_top`) supports at most 8 layers; `layers > 8` is reported as
+  `ERR_LAYERS_TOO_MANY`. The 16-layer limit is the format-level limit.
 
 ## `premeta` Field (4 Bytes per Layer)
 

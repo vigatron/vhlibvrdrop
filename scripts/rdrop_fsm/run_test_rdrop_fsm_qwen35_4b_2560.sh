@@ -8,7 +8,7 @@
 DUT=rdrop_fsm
 NAME=tb_rdrop_fsm_qwen35_4b_2560
 GTKW_NAME=tb_rdrop_fsm_qwen35_4b_2560
-SRC=(src/bram/dport_ram_1024x8.v src/rdrop_fsm/rdrop_fsm.v tests/rdrop_fsm/tb_rdrop_fsm_base.sv)
+SRC=(src/bram/dport_ram_1024x8.v src/rdrop_meta_idxs/rdrop_meta_idxs.v src/rdrop_meta_tbl/rdrop_meta_tbl.v src/rdrop_layer_ptr/rdrop_layer_ptr.v src/rdrop_fsm/rdrop_fsm.v tests/rdrop_fsm/tb_rdrop_fsm_base.sv)
 TB=tests/rdrop_fsm/tb_rdrop_fsm_qwen35_4b_2560.sv
 RESULT_MODE=passed
 

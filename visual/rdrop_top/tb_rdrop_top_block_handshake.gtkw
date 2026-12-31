@@ -1,0 +1,199 @@
+[*]
+[*] GTKWave Analyzer v3.3.116 (w)1999-2023 BSI
+[*]
+[dumpfile] "../../build/tb_rdrop_top_block_handshake.vcd"
+[timestart] 0
+[size] 1400 900
+[pos] 100 100
+[sst_width] 300
+[signals_width] 150
+[sst_expanded] 1
+[sst_vpaned_height] 200
+@28
+[color] 0
+tb_rdrop_top_block_handshake.clk
+[color] 0
+tb_rdrop_top_block_handshake.rst
+[color] 3
+tb_rdrop_top_block_handshake.clear
+@22
+[color] 3
+tb_rdrop_top_block_handshake.bsize[3:0]
+[color] 3
+tb_rdrop_top_block_handshake.datatbl[7:0]
+@28
+[color] 3
+tb_rdrop_top_block_handshake.datatblen
+@22
+[color] 3
+tb_rdrop_top_block_handshake.data[7:0]
+@28
+[color] 3
+tb_rdrop_top_block_handshake.dataen
+@22
+[color] 7
+tb_rdrop_top_block_handshake.dataout[7:0]
+@28
+[color] 7
+tb_rdrop_top_block_handshake.datawr
+[color] 7
+tb_rdrop_top_block_handshake.ready
+[color] 7
+tb_rdrop_top_block_handshake.busy
+[color] 7
+tb_rdrop_top_block_handshake.done
+@22
+[color] 7
+tb_rdrop_top_block_handshake.err_code[7:0]
+[color] 0
+tb_rdrop_top_block_handshake.uut.state[2:0]
+[color] 0
+tb_rdrop_top_block_handshake.uut.next_state[2:0]
+[color] 0
+tb_rdrop_top_block_handshake.uut.dec_state[1:0]
+[color] 0
+tb_rdrop_top_block_handshake.uut.dec_state_next[1:0]
+[color] 0
+tb_rdrop_top_block_handshake.uut.byte_cnt[10:0]
+[color] 0
+tb_rdrop_top_block_handshake.uut.block_size_bytes[10:0]
+[color] 0
+tb_rdrop_top_block_handshake.uut.bsize_reg[3:0]
+[color] 0
+tb_rdrop_top_block_handshake.uut.active_layers_max[2:0]
+[color] 0
+tb_rdrop_top_block_handshake.uut.cell_idx[7:0]
+[color] 0
+tb_rdrop_top_block_handshake.uut.byte_in_cell[4:0]
+[color] 0
+tb_rdrop_top_block_handshake.uut.pf_state[1:0]
+@28
+[color] 0
+tb_rdrop_top_block_handshake.uut.pf_valid
+[color] 0
+tb_rdrop_top_block_handshake.uut.cur_valid
+@22
+[color] 0
+tb_rdrop_top_block_handshake.uut.pf_layer[2:0]
+[color] 0
+tb_rdrop_top_block_handshake.uut.pf_cell[7:0]
+@28
+[color] 0
+tb_rdrop_top_block_handshake.uut.pf_bit
+[color] 0
+tb_rdrop_top_block_handshake.uut.rd_pending
+@22
+[color] 0
+tb_rdrop_top_block_handshake.uut.rd_layer[2:0]
+[color] 0
+tb_rdrop_top_block_handshake.uut.up_addr_b[9:0]
+[color] 0
+tb_rdrop_top_block_handshake.uut.up_meta_rd_idx[4:0]
+[color] 0
+tb_rdrop_top_block_handshake.uut.bramL_addr_a[9:0]
+@28
+[color] 0
+tb_rdrop_top_block_handshake.uut.bramL_we_a
+@22
+[color] 0
+tb_rdrop_top_block_handshake.uut.bramL_wdata_a[7:0]
+@28
+[color] 0
+tb_rdrop_top_block_handshake.uut.bramL_re_b
+@22
+[color] 0
+tb_rdrop_top_block_handshake.uut.bramL_addr_b[9:0]
+[color] 0
+tb_rdrop_top_block_handshake.uut.bramL_rdata_b[7:0]
+@28
+[color] 0
+tb_rdrop_top_block_handshake.uut.reso_en_w
+@22
+[color] 0
+tb_rdrop_top_block_handshake.uut.reso_byte_w[7:0]
+[color] 0
+tb_rdrop_top_block_handshake.uut.reso_out[7:0]
+[color] 0
+tb_rdrop_top_block_handshake.uut.datawr_pipe[7:0]
+@28
+[color] 0
+tb_rdrop_top_block_handshake.uut.fsm_start
+[color] 0
+tb_rdrop_top_block_handshake.uut.fsm_nxt
+[color] 0
+tb_rdrop_top_block_handshake.uut.fsm_busy
+[color] 0
+tb_rdrop_top_block_handshake.uut.fsm_done
+@22
+[color] 0
+tb_rdrop_top_block_handshake.uut.fsm_err_code[7:0]
+@28
+[color] 0
+tb_rdrop_top_block_handshake.uut.fsm_valwr
+@22
+[color] 0
+tb_rdrop_top_block_handshake.uut.fsm_layn[2:0]
+[color] 0
+tb_rdrop_top_block_handshake.uut.fsm_val[7:0]
+[color] 0
+tb_rdrop_top_block_handshake.uut.fsm_meta_rd_data_0[7:0]
+[color] 0
+tb_rdrop_top_block_handshake.uut.fsm_meta_rd_data_1[7:0]
+[color] 0
+tb_rdrop_top_block_handshake.uut.fsm_meta_rd_data_2[7:0]
+[color] 0
+tb_rdrop_top_block_handshake.uut.fsm_meta_rd_data_3[7:0]
+[color] 0
+tb_rdrop_top_block_handshake.uut.fsm_meta_rd_data_4[7:0]
+[color] 0
+tb_rdrop_top_block_handshake.uut.fsm_meta_rd_data_5[7:0]
+[color] 0
+tb_rdrop_top_block_handshake.uut.fsm_meta_rd_data_6[7:0]
+[color] 0
+tb_rdrop_top_block_handshake.uut.fsm_meta_rd_data_7[7:0]
+[color] 0
+tb_rdrop_top_block_handshake.uut.fsm_addr_vals0[9:0]
+[color] 0
+tb_rdrop_top_block_handshake.uut.fsm_addr_vals1[9:0]
+[color] 0
+tb_rdrop_top_block_handshake.uut.fsm_addr_vals2[9:0]
+[color] 0
+tb_rdrop_top_block_handshake.uut.fsm_addr_vals3[9:0]
+[color] 0
+tb_rdrop_top_block_handshake.uut.fsm_addr_vals4[9:0]
+[color] 0
+tb_rdrop_top_block_handshake.uut.fsm_addr_vals5[9:0]
+[color] 0
+tb_rdrop_top_block_handshake.uut.fsm_addr_vals6[9:0]
+[color] 0
+tb_rdrop_top_block_handshake.uut.fsm_addr_vals7[9:0]
+[color] 0
+tb_rdrop_top_block_handshake.uut.load_addr[9:0]
+@28
+[color] 0
+tb_rdrop_top_block_handshake.uut.clear_d
+[color] 0
+tb_rdrop_top_block_handshake.uut.tbl_processing
+[color] 0
+tb_rdrop_top_block_handshake.uut.first_block_done
+[color] 0
+tb_rdrop_top_block_handshake.uut.tbl_done
+@22
+[color] 0
+tb_rdrop_top_block_handshake.uut.G_DVAL[0].u_dval.outval[7:0]
+[color] 0
+tb_rdrop_top_block_handshake.uut.G_DVAL[1].u_dval.outval[7:0]
+[color] 0
+tb_rdrop_top_block_handshake.uut.G_DVAL[2].u_dval.outval[7:0]
+[color] 0
+tb_rdrop_top_block_handshake.uut.G_DVAL[3].u_dval.outval[7:0]
+[color] 0
+tb_rdrop_top_block_handshake.uut.G_DVAL[4].u_dval.outval[7:0]
+[color] 0
+tb_rdrop_top_block_handshake.uut.G_DVAL[5].u_dval.outval[7:0]
+[color] 0
+tb_rdrop_top_block_handshake.uut.G_DVAL[6].u_dval.outval[7:0]
+[color] 0
+tb_rdrop_top_block_handshake.uut.G_DVAL[7].u_dval.outval[7:0]
+[pattern_trace] 1
+[pattern_trace] 0
